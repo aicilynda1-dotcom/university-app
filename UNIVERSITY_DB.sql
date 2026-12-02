@@ -38,3 +38,12 @@ VALUES
     'Check the university announcements for exam information',
     2
 );
+SELECT setval(
+    pg_get_serial_sequence('departments', 'department_id'),
+    (SELECT MAX(department_id) FROM departments)
+);
+
+SELECT setval(
+    pg_get_serial_sequence('announcements', 'announcement_id'),
+    (SELECT MAX(announcement_id) FROM announcements)
+);
