@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="main-navigation">
+        <div class="navigation-links">
+            <a href="/">Home</a>
+            <a href="/departments">Departments</a>
+            <a href="/announcements">Announcements</a>
+            <a href="/login">Admin</a>
+        </div>
+    </nav>
+</header>
+
+<div id="messages" class="messages"></div>
+
+<main>
+    <section class="login-section">
+        <div class="login-card">
+
+            <h1>Administrator Login</h1>
+            <p>Sign in to manage university announcements.</p>
+
+            <form id="login-form">
+
+                <label for="username">Username</label>
+                <input type="text" id="username"
+                       placeholder="Enter username"
+                       maxlength="50"
+                       autocomplete="username"
+                       required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                       placeholder="Enter password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit" class="btn">Login</button>
+
+            </form>
+
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 University Portal.</p>
+</footer>
+
+<script>
+
+document.getElementById("login-form").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    const response = await fetch("/api/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    });
+
+    const result = await response.json();
+
+    if (response.ok) {
+        window.location.href = "/admin";
+    } else {
+        const message = document.getElementById("messages");
+        message.textContent = result.message || "Invalid username or password.";
+        message.className = "messages error";
+        message.style.display = "block";
+    }
+
+});
+
+</script>
+
+</body>
+</html>

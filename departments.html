@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Departments</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<header>
+    <nav class="main-navigation">
+        <div class="navigation-links">
+            <a href="/">Home</a>
+            <a href="/departments">Departments</a>
+            <a href="/announcements">Announcements</a>
+            <span id="admin-links"></span>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section class="page-header">
+        <h1>Our Departments</h1>
+    </section>
+
+    <section class="section">
+        <div class="cards" id="departments-list">
+            <p>Loading departments...</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 University Portal.</p>
+</footer>
+
+<script>
+
+async function updateNavigation() {
+
+    const response = await fetch("/api/session");
+    const data = await response.json();
+
+    const links = document.getElementById("admin-links");
+
+    if (data.logged_in) {
+        links.innerHTML = `
+            <a href="/admin">Dashboard</a>
+            <a href="/logout">Logout</a>
+        `;
+    } else {
+        links.innerHTML = '<a href="/login">Admin</a>';
+    }
+
+}
+
+async function loadDepartments() {
+
+    const container = document.getElementById("departments-list");
+
+    const response = await fetch("/api/departments");
+    const departments = await response.json();
+
+    container.innerHTML = "";
+
+    if (departments.length === 0) {
+        container.textContent = "No departments available.";
+        return;
+    }
+
+    departments.forEach(department => {
+
+        const card = document.createElement("div");
+        card.className = "card department-card";
+
+        const title = document.createElement("h3");
+        title.textContent = department.name;
+
+        const description = document.createElement("p");
+        description.textContent =
+            department.description || "No description available.";
+
+        card.append(title, description);
+        container.appendChild(card);
+
+    });
+
+}
+
+updateNavigation();
+loadDepartments();
+
+</script>
+
+</body>
+</html>

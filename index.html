@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Home</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="main-navigation">
+        <div class="navigation-links">
+            <a href="/">Home</a>
+            <a href="/departments">Departments</a>
+            <a href="/announcements">Announcements</a>
+            <span id="admin-links"></span>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section class="welcome-section">
+        <div class="welcome-card">
+            <h1>WELCOME TO OUR UNIVERSITY</h1>
+            <p>
+                Discover university information, departments and the latest announcements.
+            </p>
+            <a href="/departments" class="btn">Explore Departments</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Latest Announcements</h2>
+
+        <p class="subtitle">
+            Stay updated with university news and important information.
+        </p>
+
+        <div class="cards" id="announcements-list">
+            <p>Loading announcements...</p>
+        </div>
+
+        <a href="/announcements" class="text-link">
+            View all announcements →
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 University Portal.</p>
+</footer>
+
+<script>
+
+async function updateNavigation() {
+
+    const response = await fetch("/api/session");
+    const data = await response.json();
+
+    const links = document.getElementById("admin-links");
+
+    if (data.logged_in) {
+        links.innerHTML = `
+            <a href="/admin">Dashboard</a>
+            <a href="/logout">Logout</a>
+        `;
+    } else {
+        links.innerHTML = '<a href="/login">Admin</a>';
+    }
+
+}
+
+async function loadAnnouncements() {
+
+    const container = document.getElementById("announcements-list");
+
+    const response = await fetch("/api/home");
+    const announcements = await response.json();
+
+    container.innerHTML = "";
+
+    if (announcements.length === 0) {
+        container.textContent = "No announcements available.";
+        return;
+    }
+
+    announcements.forEach(item => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const department = document.createElement("span");
+        department.className = "category";
+        department.textContent = item.department_name || "General";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const content = document.createElement("p");
+        content.textContent = item.content;
+
+        const date = document.createElement("small");
+        date.textContent = "Published: " +
+            new Date(item.created_at).toLocaleDateString();
+
+        card.append(department, title, content, date);
+        container.appendChild(card);
+
+    });
+
+}
+
+updateNavigation();
+loadAnnouncements();
+
+</script>
+
+</body>
+</html>
