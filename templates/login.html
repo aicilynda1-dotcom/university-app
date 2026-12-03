@@ -3,92 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administrator Login</title>
+    <title>Admin Login - University Portal</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
 
 <header>
     <nav class="main-navigation">
+        <div class="brand">
+            <div class="brand-icon">🎓</div>
+            <div>
+                <h2>University Portal</h2>
+                <p>Knowledge • Innovation • Excellence</p>
+            </div>
+        </div>
+
         <div class="navigation-links">
             <a href="/">Home</a>
             <a href="/departments">Departments</a>
             <a href="/announcements">Announcements</a>
-            <a href="/login">Admin</a>
+            <a href="/login" class="active">Admin</a>
         </div>
     </nav>
 </header>
 
-<div id="messages" class="messages"></div>
-
 <main>
     <section class="login-section">
         <div class="login-card">
+            <h1>Admin Login</h1>
 
-            <h1>Administrator Login</h1>
-            <p>Sign in to manage university announcements.</p>
+            <p>Login to manage university announcements.</p>
+
+            <div id="messages" class="messages"></div>
 
             <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
 
-                <label for="username">Username</label>
-                <input type="text" id="username"
-                       placeholder="Enter username"
-                       maxlength="50"
-                       autocomplete="username"
-                       required>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
 
-                <label for="password">Password</label>
-                <input type="password" id="password"
-                       placeholder="Enter password"
-                       autocomplete="current-password"
-                       required>
-
-                <button type="submit" class="btn">Login</button>
-
+                <button type="submit" class="btn">
+                    Login
+                </button>
             </form>
 
+            <a href="/" class="text-link">← Back to Home</a>
         </div>
     </section>
 </main>
 
 <footer>
-    <p>© 2026 University Portal.</p>
+    <p>© 2026 University Portal. All rights reserved.</p>
 </footer>
 
 <script>
+const loginForm = document.getElementById('login-form');
+const messages = document.getElementById('messages');
 
-document.getElementById("login-form").addEventListener("submit", async function(event) {
-
+loginForm.addEventListener('submit', async function(event) {
     event.preventDefault();
 
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
+    messages.textContent = '';
 
-    const response = await fetch("/api/login", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            username: username,
-            password: password
-        })
-    });
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
 
-    const result = await response.json();
+    try {
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
 
-    if (response.ok) {
-        window.location.href = "/admin";
-    } else {
-        const message = document.getElementById("messages");
-        message.textContent = result.message || "Invalid username or password.";
-        message.className = "messages error";
-        message.style.display = "block";
+        const data = await response.json();
+
+        if (data.success) {
+            window.location.href = '/admin';
+        } else {
+            messages.textContent = data.message || 'Invalid username or password.';
+        }
+
+    } catch (error) {
+        messages.textContent = 'Unable to connect to the server.';
+        console.error(error);
     }
-
 });
-
 </script>
 
 </body>
