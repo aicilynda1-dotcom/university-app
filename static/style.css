@@ -6,8 +6,8 @@
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
-    background: #f7f9fc;
-    color: #26364a;
+    background: #f5f8fc;
+    color: #173653;
     line-height: 1.7;
 }
 
@@ -15,23 +15,28 @@ a {
     text-decoration: none;
 }
 
-button, input, textarea, select {
+button,
+input,
+textarea,
+select {
     font-family: inherit;
 }
 
 
+
 header {
-    background: #ffffff;
     width: 100%;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    background: #ffffff;
+    box-shadow: 0 3px 18px rgba(10, 40, 75, 0.08);
     position: relative;
     z-index: 10;
 }
 
 .main-navigation {
-    max-width: 1200px;
+    max-width: 1450px;
+    min-height: 90px;
     margin: auto;
-    padding: 22px 30px;
+    padding: 15px 35px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -46,128 +51,125 @@ header {
 }
 
 .navigation-links a {
-    color: #183b62;
+    color: #153b60;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 650;
     transition: 0.3s;
 }
 
 .navigation-links a:hover {
-    color: #168bd2;
+    color: #078bd3;
 }
 
 #admin-links {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    gap: 22px;
 }
+
 
 
 .welcome-section {
-    max-width: 1200px;
-    margin: auto;
-    padding: 55px 25px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 .welcome-card {
+    min-height: 450px;
+    width: 100%;
+    padding: 75px 6%;
+    border-radius: 0 0 12px 12px;
+
     background:
-        linear-gradient(90deg,
-        rgba(8, 35, 66, 0.96),
-        rgba(13, 67, 111, 0.80)),
+        linear-gradient(
+            90deg,
+            rgba(5, 35, 68, 0.94),
+            rgba(5, 35, 68, 0.68) 43%,
+            rgba(5, 35, 68, 0.05)
+        ),
         url("/static/campus.jpg");
 
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 
-    min-height: 420px;
-    padding: 90px 65px;
-
-    border-radius: 18px;
     color: white;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
-
-    box-shadow: 0 12px 35px rgba(16,42,67,0.15);
+    align-items: flex-start;
 }
 
 .welcome-card h1 {
-    font-size: 43px;
-    line-height: 1.3;
+    color: white;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.2;
+    max-width: 700px;
     margin-bottom: 20px;
-    max-width: 650px;
 }
 
 .welcome-card p {
-    color: #e2edf8;
-    font-size: 17px;
-    max-width: 580px;
-    margin-bottom: 25px;
+    color: #e6f1fc;
+    font-size: 18px;
+    max-width: 550px;
+    margin-bottom: 22px;
 }
-
 
 .btn {
     display: inline-block;
-    background: #168bd2;
+    width: auto;
+    background: #078ed8;
     color: white;
     border: none;
-    border-radius: 7px;
-    padding: 13px 25px;
+    border-radius: 30px;
+    padding: 13px 28px;
     margin-top: 10px;
     cursor: pointer;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     transition: 0.3s;
 }
 
 .btn:hover {
-    background: #0865a5;
+    background: #056eae;
     transform: translateY(-2px);
 }
 
-.edit-btn {
-    background: #168bd2;
+.welcome-card .btn {
+    width: fit-content;
 }
 
-.delete-btn {
-    background: #dc4545;
-}
-
-.delete-btn:hover {
-    background: #b92c2c;
-}
-
-.cancel-button {
-    background: #64748b;
-}
 
 
 .section {
-    max-width: 1200px;
+    max-width: 1450px;
     margin: auto;
-    padding: 55px 30px;
+    padding: 45px 35px;
 }
 
 .section h1,
 .section h2 {
     color: #12365c;
-    margin-bottom: 15px;
-    font-weight: 700;
+    font-weight: 750;
 }
 
 .section h2 {
-    font-size: 27px;
-    margin-top: 25px;
+    font-size: 31px;
+    margin-bottom: 8px;
 }
 
 .subtitle {
-    color: #718096;
-    margin-bottom: 25px;
+    color: #71849a;
+    font-size: 15px;
+    margin-bottom: 20px;
 }
 
 
+
 .page-header {
-    background: linear-gradient(120deg, #e5f2ff, #f3f8ff);
+    background: linear-gradient(120deg, #e5f2ff, #f5f9ff);
     text-align: center;
     padding: 65px 20px;
     border-bottom: 1px solid #e1eaf4;
@@ -175,14 +177,15 @@ header {
 
 .page-header h1 {
     color: #12365c;
-    font-size: 36px;
-    font-weight: 750;
+    font-size: 38px;
+    font-weight: 800;
 }
+
 
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
     margin-top: 30px;
     width: 100%;
@@ -191,16 +194,16 @@ header {
 .card {
     background: white;
     padding: 27px;
-    border-radius: 13px;
+    border-radius: 14px;
     width: 100%;
-    border: 1px solid #edf1f6;
-    box-shadow: 0 5px 20px rgba(20,50,80,0.05);
+    border: 1px solid #e9eff6;
+    box-shadow: 0 5px 20px rgba(20, 50, 80, 0.06);
     transition: 0.3s;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(20,50,80,0.10);
+    box-shadow: 0 12px 28px rgba(20, 50, 80, 0.11);
 }
 
 .card h3 {
@@ -231,6 +234,7 @@ header {
 }
 
 
+
 .department-card {
     cursor: default;
     border-top: 4px solid #168bd2;
@@ -241,6 +245,7 @@ header {
 }
 
 
+
 .login-section {
     min-height: 650px;
     display: flex;
@@ -249,27 +254,27 @@ header {
     padding: 50px 20px;
 }
 
-
 .login-card {
     background: white;
     width: 100%;
     max-width: 450px;
     padding: 42px;
-    border-radius: 15px;
-    box-shadow: 0 8px 35px rgba(20,50,80,0.09);
+    border-radius: 16px;
+    box-shadow: 0 8px 35px rgba(20, 50, 80, 0.09);
     border: 1px solid #edf1f6;
 }
 
 .login-card h1 {
     color: #12365c;
     margin-bottom: 10px;
-    font-size: 27px;
+    font-size: 28px;
 }
 
 .login-card p {
     color: #718096;
     margin-bottom: 25px;
 }
+
 
 
 form label {
@@ -285,7 +290,7 @@ select {
     width: 100%;
     padding: 13px;
     border: 1px solid #d5dfeb;
-    border-radius: 7px;
+    border-radius: 8px;
     margin-bottom: 15px;
     font-size: 15px;
     outline: none;
@@ -297,7 +302,7 @@ input:focus,
 textarea:focus,
 select:focus {
     border-color: #168bd2;
-    box-shadow: 0 0 0 3px rgba(22,139,210,0.10);
+    box-shadow: 0 0 0 3px rgba(22, 139, 210, 0.10);
 }
 
 textarea {
@@ -311,12 +316,13 @@ textarea {
 }
 
 
+
 .admin-form {
     background: white;
     padding: 35px;
-    border-radius: 13px;
+    border-radius: 14px;
     margin: 30px 0;
-    box-shadow: 0 5px 20px rgba(20,50,80,0.05);
+    box-shadow: 0 5px 20px rgba(20, 50, 80, 0.06);
     border: 1px solid #edf1f6;
 }
 
@@ -330,7 +336,8 @@ textarea {
     max-width: 750px;
 }
 
-.admin-form[hidden] {
+.admin-form[hidden],
+#edit-section[hidden] {
     display: none;
 }
 
@@ -341,6 +348,23 @@ textarea {
     text-align: center;
     margin-top: 15px;
 }
+
+.edit-btn {
+    background: #168bd2;
+}
+
+.delete-btn {
+    background: #dc4545;
+}
+
+.delete-btn:hover {
+    background: #b92c2c;
+}
+
+.cancel-button {
+    background: #64748b;
+}
+
 
 
 .messages {
@@ -359,18 +383,10 @@ textarea {
 }
 
 
-footer {
-    background: #102d4d;
-    color: #dce8f5;
-    text-align: center;
-    padding: 30px;
-    margin-top: 50px;
-}
-
 
 .text-link {
     display: inline-block;
-    margin-top: 30px;
+    margin-top: 25px;
     color: #168bd2;
     font-weight: bold;
 }
@@ -380,13 +396,28 @@ footer {
 }
 
 
+
+footer {
+    background: #082c53;
+    color: #dce8f5;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+
+
 @media (max-width: 900px) {
     .cards {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .welcome-card h1 {
-        font-size: 36px;
+        font-size: 40px;
+    }
+
+    .navigation-links {
+        gap: 20px;
     }
 }
 
@@ -396,7 +427,7 @@ footer {
     }
 
     .navigation-links {
-        gap: 15px;
+        gap: 14px;
     }
 
     .navigation-links a {
@@ -404,20 +435,21 @@ footer {
     }
 
     #admin-links {
-        gap: 15px;
+        gap: 12px;
     }
 
     .welcome-section {
-        padding: 25px 15px;
+        padding: 0;
     }
 
     .welcome-card {
-        padding: 45px 25px;
-        min-height: 350px;
+        padding: 45px 22px;
+        min-height: 370px;
+        background-position: center;
     }
 
     .welcome-card h1 {
-        font-size: 29px;
+        font-size: 31px;
     }
 
     .welcome-card p {
@@ -426,6 +458,10 @@ footer {
 
     .section {
         padding: 35px 18px;
+    }
+
+    .section h2 {
+        font-size: 25px;
     }
 
     .cards {
