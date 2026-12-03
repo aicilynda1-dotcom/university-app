@@ -14,7 +14,6 @@
             <div class="brand-icon">🎓</div>
             <div>
                 <h2>UMBB University</h2>
-               
             </div>
         </div>
 
@@ -43,10 +42,34 @@
         </div>
     </section>
 
+    <section class="stats-strip">
+        <div class="stat-item">
+            <div class="stat-icon stat-blue">🏛️</div>
+            <div>
+                <div class="stat-number" id="stat-departments">–</div>
+                <div class="stat-label">Departments</div>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon stat-green">📢</div>
+            <div>
+                <div class="stat-number" id="stat-announcements">–</div>
+                <div class="stat-label">Announcements</div>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon stat-orange">✨</div>
+            <div>
+                <div class="stat-number" id="stat-new">–</div>
+                <div class="stat-label">New this week</div>
+            </div>
+        </div>
+    </section>
+
     <section class="section">
         <h2>Latest Announcements</h2>
-
-       
 
         <div class="cards" id="announcements-list">
             <p>Loading announcements...</p>
@@ -63,6 +86,23 @@
 </footer>
 
 <script>
+function parseDate(value) {
+    const d = new Date(value);
+    return isNaN(d.getTime()) ? null : d;
+}
+
+function formatDate(value) {
+    const d = parseDate(value);
+    if (!d) return value || '';
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function isNew(value) {
+    const d = parseDate(value);
+    if (!d) return false;
+    return (Date.now() - d.getTime()) < 7 * 24 * 60 * 60 * 1000;
+}
+
 async function loadAnnouncements() {
     const container = document.getElementById('announcements-list');
 
@@ -84,11 +124,22 @@ async function loadAnnouncements() {
 
         announcements.forEach(item => {
             const card = document.createElement('div');
-            card.className = 'card';
+            card.className = 'card announcement-card';
+
+            const top = document.createElement('div');
+            top.className = 'announcement-top';
 
             const category = document.createElement('span');
             category.className = 'category';
             category.textContent = item.department_name || 'General';
+            top.appendChild(category);
+
+            if (isNew(item.created_at)) {
+                const badge = document.createElement('span');
+                badge.className = 'new-badge';
+                badge.textContent = 'NEW';
+                top.appendChild(badge);
+            }
 
             const title = document.createElement('h3');
             title.textContent = item.title;
@@ -97,9 +148,9 @@ async function loadAnnouncements() {
             content.textContent = item.content;
 
             const date = document.createElement('small');
-            date.textContent = 'Published: ' + item.created_at;
+            date.textContent = '📅 ' + formatDate(item.created_at);
 
-            card.appendChild(category);
+            card.appendChild(top);
             card.appendChild(title);
             card.appendChild(content);
             card.appendChild(date);
@@ -113,7 +164,31 @@ async function loadAnnouncements() {
     }
 }
 
+async function loadStats() {
+    try {
+        const [depResponse, annResponse] = await Promise.all([
+            fetch('/api/departments'),
+            fetch('/api/announcements')
+        ]);
+
+        if (depResponse.ok) {
+            const departments = await depResponse.json();
+            document.getElementById('stat-departments').textContent = departments.length;
+        }
+
+        if (annResponse.ok) {
+            const announcements = await annResponse.json();
+            document.getElementById('stat-announcements').textContent = announcements.length;
+            document.getElementById('stat-new').textContent =
+                announcements.filter(a => isNew(a.created_at)).length;
+        }
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 loadAnnouncements();
+loadStats();
 </script>
 
 </body>
