@@ -13,17 +13,17 @@
         <div class="brand">
             <div class="brand-icon">🎓</div>
             <div>
-                <h2>University Portal</h2>
-                <p>Knowledge • Innovation • Excellence</p>
+                <h2>UMBB University</h2>
+                
             </div>
         </div>
 
         <div class="navigation-links">
-            <a href="/">Home</a>
-            <a href="/departments">Departments</a>
-            <a href="/announcements">Announcements</a>
-            <a href="/admin" class="active">Dashboard</a>
-            <a href="/logout">Logout</a>
+            <a href="/">🏠Home</a>
+            <a href="/departments">🎓Departments</a>
+            <a href="/announcements">📢Announcements</a>
+            <a href="/admin" class="active">👤Dashboard</a>
+            <a href="/logout">🚪Logout</a>
         </div>
     </nav>
 </header>
@@ -31,7 +31,7 @@
 <main>
     <section class="page-header">
         <h1>Admin Dashboard</h1>
-        <p>Manage university announcements.</p>
+     
     </section>
 
     <section class="section">
@@ -101,7 +101,7 @@
 </main>
 
 <footer>
-    <p>© 2026 University Portal. All rights reserved.</p>
+    <p>University Portal © 2026 </p>
 </footer>
 
 <script>
@@ -192,9 +192,7 @@ async function loadAnnouncements() {
             category.className = 'category';
             category.textContent = item.department_name || 'General';
 
-            const date = document.createElement('small');
-            date.textContent = 'Published: ' + item.created_at;
-
+            
             const editButton = document.createElement('button');
             editButton.type = 'button';
             editButton.className = 'btn';
@@ -210,7 +208,7 @@ async function loadAnnouncements() {
             card.appendChild(category);
             card.appendChild(title);
             card.appendChild(content);
-            card.appendChild(date);
+            
             card.appendChild(editButton);
             card.appendChild(deleteButton);
 
