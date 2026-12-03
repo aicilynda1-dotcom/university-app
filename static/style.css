@@ -636,33 +636,27 @@ footer {
     .login-card {
         padding: 28px 22px;
     }
-    /* ADMIN LOGIN BACKGROUND */
+   /* ADMIN LOGIN BACKGROUND */
 
-body:has(.login-container) {
-    background:
+body:has(#login-form) {
+    min-height: 100vh;
+    background-image:
         linear-gradient(
-            rgba(5, 30, 55, 0.65),
-            rgba(5, 30, 55, 0.65)
+            rgba(5, 30, 55, 0.55),
+            rgba(5, 30, 55, 0.55)
         ),
-        url("/static/campus.jpg") center/cover no-repeat fixed;
+        url("/static/campus.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
-.login-container {
-    min-height: 80vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.login-card {
+body:has(#login-form) .login-card {
     background: rgba(255, 255, 255, 0.96);
     border-radius: 16px;
     padding: 40px;
     box-shadow: 0 15px 40px rgba(0,0,0,0.25);
     border-top: 5px solid #168bd0;
-}
-
-    .admin-form {
-        padding: 22px 17px;
-    }
 }
