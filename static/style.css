@@ -1,17 +1,3 @@
-
-:root {
-    --navy: #0f2a4a;
-    --navy-dark: #0a1d34;
-    --blue: #1a6fc4;
-    --blue-dark: #145aa0;
-    --gold: #c9a227;
-    --text: #1f2937;
-    --muted: #64748b;
-    --bg: #f4f6fa;
-    --border: #e2e8f0;
-    --photo: url("/static/images/university.jpg");
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -19,9 +5,9 @@
 }
 
 body {
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #2b2942;
     line-height: 1.6;
 }
 
@@ -36,139 +22,94 @@ select {
     font-family: inherit;
 }
 
-:focus-visible {
-    outline: 3px solid var(--gold);
-    outline-offset: 2px;
-}
-
-/* ===== Navigation ===== */
 header {
-    background: var(--navy);
-    border-bottom: 3px solid var(--gold);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    background: #102a43;
+    width: 100%;
 }
 
 .main-navigation {
     max-width: 1200px;
     margin: auto;
-    padding: 14px 30px;
+    padding: 20px 30px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.brand {
-    color: white;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
-    font-weight: bold;
-    letter-spacing: 0.3px;
 }
 
 .navigation-links {
     display: flex;
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 30px;
 }
 
 .navigation-links a {
-    color: #dbe5f1;
+    color: white;
     font-size: 15px;
     font-weight: 500;
-    padding: 8px 14px;
-    border-radius: 6px;
-    transition: background 0.2s, color 0.2s;
+    transition: 0.3s;
 }
 
 .navigation-links a:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: white;
+    color: #2cb1ea;
 }
 
 #admin-links {
     display: flex;
-    gap: 6px;
+    gap: 25px;
 }
 
-/* ===== Hero (photo background) ===== */
-.hero {
-    background:
-        linear-gradient(90deg, rgba(10, 29, 52, 0.92) 0%, rgba(10, 29, 52, 0.7) 55%, rgba(10, 29, 52, 0.45) 100%),
-        var(--photo) center / cover no-repeat,
-        var(--navy);
-    color: white;
-}
-
-.hero-content {
+.welcome-section {
     max-width: 1200px;
     margin: auto;
-    padding: 120px 30px 130px;
+    padding: 65px 30px;
 }
 
-.hero h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 52px;
-    line-height: 1.15;
-    max-width: 700px;
-    margin-bottom: 20px;
+.welcome-card {
+    background: #102a43;
+    color: white;
+    padding: 75px 60px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
-.hero p {
-    font-size: 18px;
+.welcome-card h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.welcome-card p {
     color: #e2e8f0;
-    max-width: 580px;
+    font-size: 17px;
+    max-width: 600px;
     margin-bottom: 30px;
 }
 
-.hero .btn + .btn {
-    margin-left: 10px;
-}
-
-/* ===== Buttons ===== */
 .btn {
     display: inline-block;
-    background: var(--blue);
+    background: #1078cd;
     color: white;
     border: none;
     border-radius: 6px;
-    padding: 12px 24px;
+    padding: 12px 22px;
     margin-top: 10px;
     cursor: pointer;
     font-size: 15px;
-    font-weight: 600;
-    transition: background 0.2s;
+    transition: 0.3s;
 }
 
 .btn:hover {
-    background: var(--blue-dark);
-}
-
-.btn-gold {
-    background: var(--gold);
-    color: var(--navy-dark);
-}
-
-.btn-gold:hover {
-    background: #b08d1c;
-}
-
-.btn-outline {
-    background: transparent;
-    border: 2px solid white;
-    padding: 10px 22px;
-}
-
-.btn-outline:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: #5411d0;
 }
 
 .edit-btn {
-    background: var(--blue);
+    background: #1677c8;
+}
+
+.edit-btn:hover {
+    background: #105b9b;
 }
 
 .delete-btn {
@@ -176,10 +117,8 @@ header {
 }
 
 .delete-btn:hover {
-    background: #a52626;
+    background: #b02a37;
 }
-
-
 .cancel-button {
     background: #64748b;
 }
@@ -188,112 +127,76 @@ header {
     background: #475569;
 }
 
-/* ===== Sections ===== */
 .section {
     max-width: 1200px;
     margin: auto;
-    padding: 60px 30px;
+    padding: 65px 30px;
 }
 
 .section h1,
 .section h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    color: var(--navy);
-    margin-bottom: 10px;
+    color: #102a43;
+    margin-bottom: 15px;
 }
 
 .section h2 {
-    font-size: 30px;
+    margin-top: 25px;
 }
 
 .subtitle {
-    color: var(--muted);
-    margin-bottom: 25px;
+    color: #64748b;
+    margin-bottom: 30px;
 }
 
-/* Info strip under hero */
-.info-strip {
-    max-width: 1200px;
-    margin: -50px auto 0;
-    padding: 0 30px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    position: relative;
-}
-
-.info-item {
-    background: white;
-    border-radius: 10px;
-    padding: 25px;
-    border-top: 4px solid var(--gold);
-    box-shadow: 0 6px 20px rgba(15, 42, 74, 0.1);
-}
-
-.info-item h3 {
-    color: var(--navy);
-    font-size: 17px;
-    margin-bottom: 6px;
-}
-
-.info-item p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* ===== Page header (photo) ===== */
 .page-header {
-    background:
-        linear-gradient(rgba(10, 29, 52, 0.82), rgba(10, 29, 52, 0.82)),
-        var(--photo) center / cover no-repeat,
-        var(--navy);
+    background: #e8f1fa;
     text-align: center;
-    padding: 70px 20px;
+    padding: 65px 20px;
 }
 
 .page-header h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    color: white;
-    font-size: 38px;
+    color: #102a43;
+    font-size: 36px;
 }
 
 .page-header p {
-    color: #cbd5e1;
-    margin-top: 8px;
+    color: #64748b;
 }
 
-/* ===== Cards ===== */
 .cards {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    margin-top: 25px;
+    gap: 15px;
+    margin-top: 30px;
     width: 100%;
 }
 
 .card {
     background: white;
-    padding: 22px 26px;
+    padding: 20px 25px;
     border-radius: 8px;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--blue);
     width: 100%;
-    box-shadow: 0 2px 8px rgba(15, 42, 74, 0.05);
-    transition: box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
 }
 
 .card:hover {
-    box-shadow: 0 6px 18px rgba(15, 42, 74, 0.1);
+    transform: none;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.card:active {
+    transform: none;
 }
 
 .card h3 {
-    color: var(--navy);
-    margin: 10px 0 8px;
-    font-size: 20px;
+    color: #102a43;
+    margin: 0 0 8px;
 }
 
 .card p {
-    color: #475569;
+    color: #64748b;
     margin: 0;
     overflow-wrap: anywhere;
 }
@@ -301,31 +204,18 @@ header {
 .card small {
     color: #94a3b8;
     display: block;
-    margin-top: 14px;
-}
-
-.department-card {
-    border-left-color: var(--gold);
+    margin-top: 15px;
 }
 
 .category {
     display: inline-block;
-    background: #e6f0fb;
-    color: var(--blue-dark);
-    padding: 4px 12px;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 12px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: bold;
 }
-
-.card .edit-btn,
-.card .delete-btn {
-    display: block;
-    width: 100%;
-    text-align: center;
-    margin-top: 10px;
-}
-
 
 .login-section {
     min-height: 650px;
@@ -333,38 +223,31 @@ header {
     align-items: center;
     justify-content: center;
     padding: 50px 20px;
-    background:
-        linear-gradient(rgba(10, 29, 52, 0.78), rgba(10, 29, 52, 0.78)),
-        var(--photo) center / cover no-repeat,
-        var(--navy);
 }
 
 .login-card {
     background: white;
     width: 100%;
-    max-width: 440px;
+    max-width: 450px;
     padding: 40px;
     border-radius: 12px;
-    border-top: 4px solid var(--gold);
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
 }
 
 .login-card h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    color: var(--navy);
+    color: #102a43;
     margin-bottom: 10px;
 }
 
 .login-card p {
-    color: var(--muted);
-    margin-bottom: 20px;
+    color: #64748b;
+    margin-bottom: 25px;
 }
 
-/* ===== Forms ===== */
 form label {
     display: block;
-    margin: 14px 0 6px;
-    font-weight: 600;
+    margin: 15px 0 7px;
+    font-weight: bold;
     color: #334155;
 }
 
@@ -372,21 +255,21 @@ input,
 textarea,
 select {
     width: 100%;
-    padding: 12px;
+    padding: 13px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
     font-size: 15px;
+    outline: none;
     background: white;
-    color: var(--text);
+    color: #263238;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-    outline: none;
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(26, 111, 196, 0.15);
+    border-color: #1677c8;
+    box-shadow: 0 0 0 2px rgba(22, 119, 200, 0.1);
 }
 
 textarea {
@@ -403,14 +286,13 @@ textarea {
     background: white;
     padding: 30px;
     border-radius: 10px;
-    border: 1px solid var(--border);
-    margin: 25px 0 40px;
-    box-shadow: 0 2px 8px rgba(15, 42, 74, 0.05);
+    margin: 30px 0 50px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .admin-form h2 {
     margin-top: 0;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .admin-form form {
@@ -421,103 +303,107 @@ textarea {
     display: none;
 }
 
-/* ===== Messages ===== */
+.card .edit-btn,
+.card .delete-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+}
+
 .messages {
     display: none;
-    padding: 14px 25px;
+    padding: 15px 25px;
     margin: 15px auto;
-    max-width: 1140px;
+    max-width: 1200px;
     border-radius: 6px;
     background: #dcfce7;
-    color: #166534;
-    border: 1px solid #bbf7d0;
+    color: #164c65;
 }
 
 .messages.error {
     background: #fee2e2;
     color: #991b1b;
-    border-color: #fecaca;
 }
 
-/* ===== Footer ===== */
 footer {
-    background: var(--navy-dark);
-    color: #cbd5e1;
-    text-align: center;
-    padding: 30px 20px;
-    margin-top: 40px;
-    border-top: 3px solid var(--gold);
-    font-size: 14px;
-}
-
-footer strong {
-    display: block;
+    background: #102a43;
     color: white;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 17px;
-    margin-bottom: 4px;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
 }
 
 .text-link {
     display: inline-block;
-    margin-top: 25px;
-    color: var(--blue);
+    margin-top: 30px;
+    color: #1677c8;
     font-weight: bold;
 }
 
 .text-link:hover {
-    color: var(--blue-dark);
+    color: #105b9b;
 }
 
-/* ===== Responsive ===== */
 @media (max-width: 768px) {
     .main-navigation {
-        padding: 12px 15px;
-        justify-content: center;
+        padding: 18px 15px;
     }
 
-    .navigation-links a {
-        padding: 6px 10px;
-        font-size: 14px;
+    .navigation-links {
+        gap: 15px;
     }
 
-    .hero-content {
-        padding: 70px 20px 90px;
+    #admin-links {
+        gap: 15px;
     }
 
-    .hero h1 {
+    .welcome-section {
+        padding: 35px 20px;
+    }
+
+    .welcome-card {
+        padding: 45px 25px;
+    }
+
+    .welcome-card h1 {
         font-size: 34px;
     }
 
-    .hero p {
-        font-size: 16px;
-    }
-
-    .info-strip {
-        grid-template-columns: 1fr;
-        padding: 0 20px;
+    .welcome-card p {
+        font-size: 15px;
     }
 
     .section {
         padding: 40px 20px;
     }
 
-    .page-header {
-        padding: 45px 20px;
+    .login-card {
+        padding: 25px;
     }
 
     .page-header h1 {
         font-size: 29px;
     }
 
-    .login-card,
     .admin-form {
-        padding: 22px;
+        padding: 20px;
+    }
+
+    .card {
+        padding: 18px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
+    .card {
+        transition: none;
     }
 }
+    .department-card {
+            cursor: default;
+    }
+
+    .department-card:hover {
+            transform: none;
+    }
