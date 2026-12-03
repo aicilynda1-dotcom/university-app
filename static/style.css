@@ -395,6 +395,7 @@ header {
     color: var(--navy);
     font-size: 27px;
     margin-bottom: 8px;
+    align-items: center;
 }
 
 .login-card > p {
