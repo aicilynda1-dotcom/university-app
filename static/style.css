@@ -136,7 +136,7 @@ header {
     background: #125b91;
 }
 
-/* HOME HERO */
+
 
 .welcome-section {
     width: 100%;
@@ -183,7 +183,7 @@ header {
     margin-bottom: 28px;
 }
 
-/* BUTTONS */
+
 
 .btn {
     display: inline-block;
@@ -214,7 +214,7 @@ header {
     color: var(--navy);
 }
 
-/* PAGE HEADER */
+
 
 .page-header {
     background: linear-gradient(110deg, #092d50, #164c77);
@@ -234,7 +234,7 @@ header {
     font-size: 14px;
 }
 
-/* GENERAL SECTION */
+
 
 .section {
     width: 100%;
@@ -267,7 +267,7 @@ header {
     margin-bottom: 28px;
 }
 
-/* CARDS */
+
 
 .cards {
     display: grid;
@@ -314,7 +314,7 @@ header {
     margin-top: 18px;
 }
 
-/* ANNOUNCEMENTS */
+
 
 .category {
     display: inline-block;
@@ -326,7 +326,7 @@ header {
     border-radius: 4px;
 }
 
-/* DEPARTMENTS */
+
 
 .department-card {
     padding: 30px;
@@ -354,7 +354,7 @@ header {
     margin: 5px 0 10px;
 }
 
-/* VIEW ALL */
+
 
 .text-link {
     display: inline-flex;
@@ -412,7 +412,7 @@ header {
     margin-top: 8px;
 }
 
-/* FORMS */
+
 
 .form-group {
     margin-bottom: 20px;
@@ -490,7 +490,7 @@ textarea {
     background: #596a7b;
 }
 
-/* EDIT AND DELETE BUTTONS */
+
 
 #announcements-list .btn {
     margin-top: 17px;
@@ -517,7 +517,7 @@ textarea {
     background: #a93636;
 }
 
-/* MESSAGES */
+
 
 .messages {
     padding: 12px 15px;
@@ -542,7 +542,7 @@ textarea {
     border: 1px solid #f0cccc;
 }
 
-/* FOOTER */
+
 
 footer {
     background: #071f38;
@@ -553,7 +553,7 @@ footer {
     margin-top: auto;
 }
 
-/* RESPONSIVE */
+
 
 @media (max-width: 900px) {
     .main-navigation {
@@ -636,27 +636,4 @@ footer {
     .login-card {
         padding: 28px 22px;
     }
-   /* ADMIN LOGIN BACKGROUND */
-
-body:has(#login-form) {
-    min-height: 100vh;
-    background-image:
-        linear-gradient(
-            rgba(5, 30, 55, 0.55),
-            rgba(5, 30, 55, 0.55)
-        ),
-        url("/static/campus.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
-
-body:has(#login-form) .login-card {
-    background: rgba(255, 255, 255, 0.96);
-    border-radius: 16px;
-    padding: 40px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
-    border-top: 5px solid #168bd0;
-}
+  
