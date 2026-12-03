@@ -20,10 +20,10 @@ CREATE TABLE announcements (
 );
 INSERT INTO departments (department_id, name, description)
 VALUES
-(1, 'Computer Science', 'information about the computer science department.'),
-(2, 'Mathematics', 'information about the mathematics department.'),
-(3, 'Physics', 'information about the physics department.'),
-(4, 'Biology', 'information about the biology department.');
+(1, 'Computer Science', 'The Department of Computer Science focuses on the study of programming, software development, databases, artificial intelligence, and computer system'),
+(2, 'Mathematics', 'The Department of Mathematics focuses on numbers, algebra, geometry, statistics, and mathematical analysis. It helps students develop logical thinking and problem-solving abilities.'),
+(3, 'Physics', 'The Department of Physics focuses on studying matter, energy, motion, and the laws of nature. It develops students' scientific knowledge, analytical thinking, and problem-solving skills.'),
+(4, 'Biology', 'The Department of Biology focuses on the study of living organisms, their environment, and biological processes');
 INSERT INTO announcements (announcement_id, title, content, department_id)
 VALUES
 (
