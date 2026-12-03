@@ -14,7 +14,6 @@
             <div class="brand-icon">🎓</div>
             <div>
                 <h2>UMBB University</h2>
-               
             </div>
         </div>
 
@@ -29,14 +28,21 @@
 
 <main>
     <section class="page-header">
+        <span class="header-badge">NEWS AND EVENTS</span>
         <h1>University Announcements</h1>
         <p>Stay informed about the latest university news and events.</p>
+
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="announcement-search" placeholder="Search announcements">
+        </div>
     </section>
 
     <section class="section">
         <h2>All Announcements</h2>
 
-        
+        <div class="filter-bar" id="filter-bar"></div>
+        <p class="departments-count" id="announcements-count"></p>
 
         <div class="cards" id="announcements-list">
             <p>Loading announcements...</p>
@@ -49,9 +55,121 @@
 </footer>
 
 <script>
-async function loadAnnouncements() {
-    const container = document.getElementById('announcements-list');
+const container = document.getElementById('announcements-list');
+const filterBar = document.getElementById('filter-bar');
+const countText = document.getElementById('announcements-count');
+const searchInput = document.getElementById('announcement-search');
 
+let allAnnouncements = [];
+let activeCategory = 'All';
+
+function parseDate(value) {
+    const d = new Date(value);
+    return isNaN(d.getTime()) ? null : d;
+}
+
+function formatDate(value) {
+    const d = parseDate(value);
+    if (!d) return value || '';
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function isNew(value) {
+    const d = parseDate(value);
+    if (!d) return false;
+    return (Date.now() - d.getTime()) < 7 * 24 * 60 * 60 * 1000;
+}
+
+function getCategory(item) {
+    return item.department_name || 'General';
+}
+
+function buildFilters() {
+    const categories = ['All'];
+    allAnnouncements.forEach(item => {
+        const c = getCategory(item);
+        if (!categories.includes(c)) categories.push(c);
+    });
+
+    filterBar.innerHTML = '';
+
+    categories.forEach(c => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'filter-chip' + (c === activeCategory ? ' active' : '');
+        chip.textContent = c;
+        chip.addEventListener('click', function() {
+            activeCategory = c;
+            buildFilters();
+            applyFilters();
+        });
+        filterBar.appendChild(chip);
+    });
+}
+
+function renderAnnouncements(list) {
+    container.innerHTML = '';
+
+    if (!list.length) {
+        container.innerHTML = '<p>No announcements found.</p>';
+        countText.textContent = '';
+        return;
+    }
+
+    countText.textContent = list.length + (list.length === 1 ? ' announcement' : ' announcements');
+
+    list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card announcement-card';
+
+        const top = document.createElement('div');
+        top.className = 'announcement-top';
+
+        const category = document.createElement('span');
+        category.className = 'category';
+        category.textContent = getCategory(item);
+        top.appendChild(category);
+
+        if (isNew(item.created_at)) {
+            const badge = document.createElement('span');
+            badge.className = 'new-badge';
+            badge.textContent = 'NEW';
+            top.appendChild(badge);
+        }
+
+        const title = document.createElement('h3');
+        title.textContent = item.title;
+
+        const content = document.createElement('p');
+        content.textContent = item.content;
+
+        const date = document.createElement('small');
+        date.textContent = '📅 ' + formatDate(item.created_at);
+
+        card.appendChild(top);
+        card.appendChild(title);
+        card.appendChild(content);
+        card.appendChild(date);
+
+        container.appendChild(card);
+    });
+}
+
+function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+
+    const filtered = allAnnouncements.filter(item => {
+        const matchCategory = activeCategory === 'All' || getCategory(item) === activeCategory;
+        const matchText =
+            (item.title || '').toLowerCase().includes(q) ||
+            (item.content || '').toLowerCase().includes(q);
+        return matchCategory && matchText;
+    });
+
+    renderAnnouncements(filtered);
+}
+
+async function loadAnnouncements() {
     try {
         const response = await fetch('/api/announcements');
 
@@ -59,45 +177,29 @@ async function loadAnnouncements() {
             throw new Error('Failed to load announcements');
         }
 
-        const announcements = await response.json();
+        const data = await response.json();
 
-        container.innerHTML = '';
+        allAnnouncements = data.slice().sort((a, b) => {
+            const da = parseDate(a.created_at);
+            const db = parseDate(b.created_at);
+            return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+        });
 
-        if (!announcements.length) {
+        if (!allAnnouncements.length) {
             container.innerHTML = '<p>No announcements available.</p>';
             return;
         }
 
-        announcements.forEach(item => {
-            const card = document.createElement('div');
-            card.className = 'card';
-
-            const category = document.createElement('span');
-            category.className = 'category';
-            category.textContent = item.department_name || 'General';
-
-            const title = document.createElement('h3');
-            title.textContent = item.title;
-
-            const content = document.createElement('p');
-            content.textContent = item.content;
-
-            const date = document.createElement('small');
-            date.textContent = 'Published: ' + item.created_at;
-
-            card.appendChild(category);
-            card.appendChild(title);
-            card.appendChild(content);
-            card.appendChild(date);
-
-            container.appendChild(card);
-        });
+        buildFilters();
+        applyFilters();
 
     } catch (error) {
         container.innerHTML = '<p>Unable to load announcements.</p>';
         console.error(error);
     }
 }
+
+searchInput.addEventListener('input', applyFilters);
 
 loadAnnouncements();
 </script>
