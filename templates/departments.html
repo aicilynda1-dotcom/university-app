@@ -14,7 +14,6 @@
             <div class="brand-icon">🎓</div>
             <div>
                 <h2>UMBB University</h2>
-                
             </div>
         </div>
 
@@ -27,29 +26,93 @@
     </nav>
 </header>
 
-
 <main>
 
     <section class="page-header">
+        <span class="header-badge">ACADEMICS</span>
         <h1>Our Departments</h1>
         <p>Explore our academic departments and discover your opportunities.</p>
+
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="department-search" placeholder="Search a department">
+        </div>
     </section>
 
     <section class="section">
+        <p class="departments-count" id="departments-count"></p>
         <div class="cards" id="departments-list">
             <p>Loading departments...</p>
         </div>
     </section>
 
 </main>
+
 <footer>
     <p>University Portal © 2026 </p>
 </footer>
 
 <script>
-async function loadDepartments() {
-    const container = document.getElementById('departments-list');
+const container = document.getElementById('departments-list');
+const countText = document.getElementById('departments-count');
+const searchInput = document.getElementById('department-search');
 
+let allDepartments = [];
+
+function getIcon(name) {
+    const n = (name || '').toLowerCase();
+    if (n.includes('biolog')) return '🧬';
+    if (n.includes('comput') || n.includes('informat')) return '💻';
+    if (n.includes('math')) return '📐';
+    if (n.includes('physic')) return '⚛️';
+    if (n.includes('chem')) return '🧪';
+    if (n.includes('law') || n.includes('jurid')) return '⚖️';
+    if (n.includes('econom') || n.includes('manag') || n.includes('business')) return '📊';
+    if (n.includes('engineer') || n.includes('tech')) return '⚙️';
+    if (n.includes('medic') || n.includes('health')) return '🩺';
+    if (n.includes('lang') || n.includes('liter') || n.includes('english') || n.includes('french') || n.includes('arab')) return '📚';
+    return '🏛️';
+}
+
+function renderDepartments(list) {
+    container.innerHTML = '';
+
+    if (!list.length) {
+        container.innerHTML = '<p>No departments found.</p>';
+        countText.textContent = '';
+        return;
+    }
+
+    countText.textContent = list.length + (list.length === 1 ? ' department' : ' departments');
+
+    list.forEach((department, index) => {
+        const card = document.createElement('div');
+        card.className = 'card department-card';
+
+        const number = document.createElement('span');
+        number.className = 'department-number';
+        number.textContent = String(index + 1).padStart(2, '0');
+
+        const icon = document.createElement('div');
+        icon.className = 'department-icon';
+        icon.textContent = getIcon(department.name);
+
+        const title = document.createElement('h3');
+        title.textContent = department.name;
+
+        const description = document.createElement('p');
+        description.textContent = department.description || '';
+
+        card.appendChild(number);
+        card.appendChild(icon);
+        card.appendChild(title);
+        card.appendChild(description);
+
+        container.appendChild(card);
+    });
+}
+
+async function loadDepartments() {
     try {
         const response = await fetch('/api/departments');
 
@@ -57,41 +120,29 @@ async function loadDepartments() {
             throw new Error('Failed to load departments');
         }
 
-        const departments = await response.json();
+        allDepartments = await response.json();
 
-        container.innerHTML = '';
-
-        if (!departments.length) {
+        if (!allDepartments.length) {
             container.innerHTML = '<p>No departments available.</p>';
             return;
         }
 
-        departments.forEach(department => {
-            const card = document.createElement('div');
-            card.className = 'card department-card';
-
-            const icon = document.createElement('div');
-            icon.className = 'department-icon';
-            icon.textContent = '🏛️';
-
-            const title = document.createElement('h3');
-            title.textContent = department.name;
-
-            const description = document.createElement('p');
-            description.textContent = department.description || '';
-
-            card.appendChild(icon);
-            card.appendChild(title);
-            card.appendChild(description);
-
-            container.appendChild(card);
-        });
+        renderDepartments(allDepartments);
 
     } catch (error) {
         container.innerHTML = '<p>Unable to load departments.</p>';
         console.error(error);
     }
 }
+
+searchInput.addEventListener('input', function() {
+    const q = searchInput.value.trim().toLowerCase();
+    const filtered = allDepartments.filter(d =>
+        (d.name || '').toLowerCase().includes(q) ||
+        (d.description || '').toLowerCase().includes(q)
+    );
+    renderDepartments(filtered);
+});
 
 loadDepartments();
 </script>
