@@ -6,39 +6,31 @@
     <title>University Portal</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
 
 <header>
     <nav class="main-navigation">
-
         <div class="brand">
             <div class="brand-icon">🎓</div>
-            <div class="brand-text">
+            <div>
                 <h2>University Portal</h2>
+                <p>Knowledge • Innovation • Excellence</p>
             </div>
         </div>
 
         <div class="navigation-links">
-            <a href="/" class="active">⌂ Home</a>
-            <a href="/departments">▤ Departments</a>
-            <a href="/announcements">📢 Announcements</a>
-            <span id="admin-links"></span>
+            <a href="/" class="active">Home</a>
+            <a href="/departments">Departments</a>
+            <a href="/announcements">Announcements</a>
+            <a href="/login">Admin</a>
         </div>
-
     </nav>
 </header>
 
 <main>
-
     <section class="welcome-section">
-
         <div class="welcome-card">
-
-            <h1>
-                WELCOME TO<br>
-                <span>OUR UNIVERSITY</span>
-            </h1>
+            <h1>WELCOME TO<br>OUR UNIVERSITY</h1>
 
             <p>
                 Discover university information, departments
@@ -46,67 +38,34 @@
             </p>
 
             <a href="/departments" class="btn">
-                Discover More<span>→</span>
+                Explore Departments →
             </a>
-
         </div>
-
     </section>
 
     <section class="section">
+        <h2>Latest Announcements</h2>
 
-        <div class="section-heading">
-            <div>
-                <h2>Latest Announcements</h2>
-                <p class="subtitle">
-                    Stay updated with university news and important information.
-                </p>
-            </div>
-
-            <a href="/announcements" class="view-all">
-                View all announcements →
-            </a>
-        </div>
+        <p class="subtitle">
+            Stay updated with university news and important information.
+        </p>
 
         <div class="cards" id="announcements-list">
             <p>Loading announcements...</p>
         </div>
 
+        <a href="/announcements" class="text-link">
+            View all announcements →
+        </a>
     </section>
-
 </main>
 
 <footer>
-    <p> University Portal. All rights reserved © 2026</p>
+    <p>© 2026 University Portal. All rights reserved.</p>
 </footer>
 
 <script>
-
-async function updateNavigation() {
-    try {
-        const response = await fetch('/api/session');
-        const data = await response.json();
-
-        const adminLinks = document.getElementById('admin-links');
-
-        if (data.logged_in) {
-            adminLinks.innerHTML = 
-                <a href="/admin" class="admin-link">👤 Dashboard</a>
-                <a href="/logout" class="logout-link">Logout</a>
-            ;
-        } else {
-            adminLinks.innerHTML = 
-                <a href="/login" class="admin-link">👤 Admin</a>
-            ;
-        }
-
-    } catch (error) {
-        console.error('Navigation error:', error);
-    }
-}
-
 async function loadAnnouncements() {
-
     const container = document.getElementById('announcements-list');
 
     try {
@@ -116,31 +75,22 @@ async function loadAnnouncements() {
             throw new Error('Failed to load announcements');
         }
 
-        const data = await response.json();
-
-        const announcements = Array.isArray(data)
-            ? data
-            : (data.announcements || []);
+        const announcements = await response.json();
 
         container.innerHTML = '';
 
-        if (announcements.length === 0) {
+        if (!announcements.length) {
             container.innerHTML = '<p>No announcements available.</p>';
             return;
         }
 
         announcements.forEach(item => {
-
             const card = document.createElement('div');
             card.className = 'card';
 
             const category = document.createElement('span');
             category.className = 'category';
             category.textContent = item.department_name || 'General';
-
-            const icon = document.createElement('div');
-            icon.className = 'card-icon';
-            icon.textContent = '📢';
 
             const title = document.createElement('h3');
             title.textContent = item.title;
@@ -149,10 +99,9 @@ async function loadAnnouncements() {
             content.textContent = item.content;
 
             const date = document.createElement('small');
-            date.textContent = '▦ Published: ' +
-                (item.created_at || '');
-card.appendChild(category);
-            card.appendChild(icon);
+            date.textContent = 'Published: ' + item.created_at;
+
+            card.appendChild(category);
             card.appendChild(title);
             card.appendChild(content);
             card.appendChild(date);
@@ -161,16 +110,12 @@ card.appendChild(category);
         });
 
     } catch (error) {
-        container.innerHTML =
-            '<p>Unable to load announcements.</p>';
-
-        console.error('Announcements error:', error);
+        container.innerHTML = '<p>Unable to load announcements.</p>';
+        console.error(error);
     }
 }
 
-updateNavigation();
 loadAnnouncements();
-
 </script>
 
 </body>
