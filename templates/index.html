@@ -1,116 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>University Home</title>
-    <link rel="stylesheet" href="/static/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Home</title>
+<link rel="stylesheet" href="/static/style.css">
 </head>
 
 <body>
 
 <header>
-    <nav class="main-navigation">
-        <div class="navigation-links">
-            <a href="/">Home</a>
-            <a href="/departments">Departments</a>
-            <a href="/announcements">Announcements</a>
-            <span id="admin-links"></span>
-        </div>
-    </nav>
+<nav class="main-navigation">
+<a href="/" class="brand">University Portal</a>
+<div class="navigation-links">
+<a href="/">Home</a>
+<a href="/departments">Departments</a>
+<a href="/announcements">Announcements</a>
+<span id="admin-links"></span>
+</div>
+</nav>
 </header>
 
 <main>
 
-    <section class="welcome-section">
-        <div class="welcome-card">
-            <h1>WELCOME TO OUR UNIVERSITY</h1>
-            <p>
-                Discover university information, departments and the latest announcements.
-            </p>
-            <a href="/departments" class="btn">Explore Departments</a>
-        </div>
-    </section>
+<section class="hero">
+<div class="hero-content">
+<h1>Welcome to our University</h1>
+<p>Discover our departments, follow the latest news and stay informed about university life.</p>
+<a href="/departments" class="btn btn-gold">Explore Departments</a>
+<a href="/announcements" class="btn btn-outline">Read Announcements</a>
+</div>
+</section>
 
-    <section class="section">
-        <h2>Latest Announcements</h2>
+<section class="info-strip">
+<div class="info-item"><h3>Quality Education</h3><p>Programs designed to prepare students for their careers.</p></div>
+<div class="info-item"><h3>Modern Campus</h3><p>Libraries, laboratories and study spaces for everyone.</p></div>
+<div class="info-item"><h3>Student Life</h3><p>Clubs, events and support throughout the year.</p></div>
+</section>
 
-        <p class="subtitle">
-            Stay updated with university news and important information.
-        </p>
+<section class="section">
+<h2>Latest Announcements</h2>
 
-        <div class="cards" id="announcements-list">
-            <p>Loading announcements...</p>
-        </div>
+<p class="subtitle">
+Stay updated with university news and important information.
+</p>
 
-        <a href="/announcements" class="text-link">
-            View all announcements →
-        </a>
-    </section>
+<div class="cards" id="announcements-list">
+<p>Loading announcements...</p>
+</div>
+
+<a href="/announcements" class="text-link">
+View all announcements
+</a>
+</section>
 
 </main>
 
 <footer>
-    <p>© 2026 University Portal.</p>
+<strong>University Portal</strong>
+<p>123 University Avenue, Tizi Ouzou · contact@university.example</p>
+<p>© 2026 University Portal. Fictional university for educational purposes.</p>
 </footer>
 
 <script>
 
 async function updateNavigation() {
 
-    const response = await fetch("/api/session");
-    const data = await response.json();
+const response = await fetch("/api/session");
+const data = await response.json();
 
-    const links = document.getElementById("admin-links");
+const links = document.getElementById("admin-links");
 
-    if (data.logged_in) {
-        links.innerHTML = `
-            <a href="/admin">Dashboard</a>
-            <a href="/logout">Logout</a>
-        `;
-    } else {
-        links.innerHTML = '<a href="/login">Admin</a>';
-    }
+if (data.logged_in) {
+links.innerHTML = `
+<a href="/admin">Dashboard</a>
+<a href="/logout">Logout</a>
+`;
+} else {
+links.innerHTML = '<a href="/login">Admin</a>';
+}
 
 }
 
 async function loadAnnouncements() {
 
-    const container = document.getElementById("announcements-list");
+const container = document.getElementById("announcements-list");
 
-    const response = await fetch("/api/home");
-    const announcements = await response.json();
+const response = await fetch("/api/home");
+const announcements = await response.json();
 
-    container.innerHTML = "";
+container.innerHTML = "";
 
-    if (announcements.length === 0) {
-        container.textContent = "No announcements available.";
-        return;
-    }
+if (announcements.length === 0) {
+container.textContent = "No announcements available.";
+return;
+}
 
-    announcements.forEach(item => {
+announcements.forEach(item => {
 
-        const card = document.createElement("div");
-        card.className = "card";
+const card = document.createElement("div");
+card.className = "card";
 
-        const department = document.createElement("span");
-        department.className = "category";
-        department.textContent = item.department_name || "General";
+const department = document.createElement("span");
+department.className = "category";
+department.textContent = item.department_name || "General";
 
-        const title = document.createElement("h3");
-        title.textContent = item.title;
+const title = document.createElement("h3");
+title.textContent = item.title;
 
-        const content = document.createElement("p");
-        content.textContent = item.content;
+const content = document.createElement("p");
+content.textContent = item.content;
 
-        const date = document.createElement("small");
-        date.textContent = "Published: " +
-            new Date(item.created_at).toLocaleDateString();
+const date = document.createElement("small");
+date.textContent = "Published: " +
+new Date(item.created_at).toLocaleDateString();
 
-        card.append(department, title, content, date);
-        container.appendChild(card);
+card.append(department, title, content, date);
+container.appendChild(card);
 
-    });
+});
 
 }
 
