@@ -3,104 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>University Announcements</title>
+    <title>Announcements - University Portal</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
 
 <header>
     <nav class="main-navigation">
+        <div class="brand">
+            <div class="brand-icon">🎓</div>
+            <div>
+                <h2>University Portal</h2>
+                <p>Knowledge • Innovation • Excellence</p>
+            </div>
+        </div>
+
         <div class="navigation-links">
             <a href="/">Home</a>
             <a href="/departments">Departments</a>
-            <a href="/announcements">Announcements</a>
-            <span id="admin-links"></span>
+            <a href="/announcements" class="active">Announcements</a>
+            <a href="/login">Admin</a>
         </div>
     </nav>
 </header>
 
 <main>
-
     <section class="page-header">
-        <h1>News & Announcements</h1>
+        <h1>University Announcements</h1>
+        <p>Stay informed about the latest university news and events.</p>
     </section>
 
     <section class="section">
+        <h2>All Announcements</h2>
+
+        <p class="subtitle">
+            Find the latest news and important information from our university.
+        </p>
+
         <div class="cards" id="announcements-list">
             <p>Loading announcements...</p>
         </div>
     </section>
-
 </main>
 
 <footer>
-    <p>© 2026 University Portal.</p>
+    <p>© 2026 University Portal. All rights reserved.</p>
 </footer>
 
 <script>
-
-async function updateNavigation() {
-
-    const response = await fetch("/api/session");
-    const data = await response.json();
-
-    const links = document.getElementById("admin-links");
-
-    if (data.logged_in) {
-        links.innerHTML = `
-            <a href="/admin">Dashboard</a>
-            <a href="/logout">Logout</a>
-        `;
-    } else {
-        links.innerHTML = '<a href="/login">Admin</a>';
-    }
-
-}
-
 async function loadAnnouncements() {
+    const container = document.getElementById('announcements-list');
 
-    const container = document.getElementById("announcements-list");
+    try {
+        const response = await fetch('/api/announcements');
 
-    const response = await fetch("/api/announcements");
-    const announcements = await response.json();
+        if (!response.ok) {
+            throw new Error('Failed to load announcements');
+        }
 
-    container.innerHTML = "";
+        const announcements = await response.json();
 
-    if (announcements.length === 0) {
-        container.textContent = "No announcements available.";
-        return;
+        container.innerHTML = '';
+
+        if (!announcements.length) {
+            container.innerHTML = '<p>No announcements available.</p>';
+            return;
+        }
+
+        announcements.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const category = document.createElement('span');
+            category.className = 'category';
+            category.textContent = item.department_name || 'General';
+
+            const title = document.createElement('h3');
+            title.textContent = item.title;
+
+            const content = document.createElement('p');
+            content.textContent = item.content;
+
+            const date = document.createElement('small');
+            date.textContent = 'Published: ' + item.created_at;
+
+            card.appendChild(category);
+            card.appendChild(title);
+            card.appendChild(content);
+            card.appendChild(date);
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.innerHTML = '<p>Unable to load announcements.</p>';
+        console.error(error);
     }
-
-    announcements.forEach(item => {
-
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const department = document.createElement("span");
-        department.className = "category";
-        department.textContent = item.department_name || "General";
-
-        const title = document.createElement("h3");
-        title.textContent = item.title;
-
-        const content = document.createElement("p");
-        content.textContent = item.content;
-
-        const date = document.createElement("small");
-        date.textContent = "Published: " +
-            new Date(item.created_at).toLocaleDateString();
-
-        card.append(department, title, content, date);
-        container.appendChild(card);
-
-    });
-
 }
 
-updateNavigation();
 loadAnnouncements();
-
 </script>
 
 </body>
